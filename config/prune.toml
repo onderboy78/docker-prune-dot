@@ -1,0 +1,12 @@
+# docker-prune defaults.
+# Values are read by a small awk parser, so keep each one on a single line.
+
+[runtime]
+docker_bin = "docker"
+
+[retention]
+keep_images = 3
+keep_containers = 2
+
+[safety]
+require_confirmation = true

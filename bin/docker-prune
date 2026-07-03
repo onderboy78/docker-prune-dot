@@ -56,6 +56,8 @@ main() {
   local images containers
   images="$(collect_dangling_images)"
   containers="$(collect_stopped_containers)"
+  images="$(apply_keep "$images" "$KEEP_IMAGES")"
+  containers="$(apply_keep "$containers" "$KEEP_CONTAINERS")"
 
   report_plan "$images" "$containers"
 

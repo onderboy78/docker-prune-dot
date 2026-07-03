@@ -79,6 +79,8 @@ DOCKER_BIN="$STUB_DIR/docker"
 
 check_equal "image count" "2" "$(count_lines "$(collect_dangling_images)")"
 check_equal "container count" "1" "$(count_lines "$(collect_stopped_containers)")"
+check_equal "apply_keep drops kept images" "sha256:bbb" "$(apply_keep "$(collect_dangling_images)" 1)"
+check_equal "apply_keep with zero keeps all" "sha256:aaa" "$(apply_keep "sha256:aaa" 0)"
 
 if [ "$FAILURES" -ne 0 ]; then
   printf '%s checks failed\n' "$FAILURES"

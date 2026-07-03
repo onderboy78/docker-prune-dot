@@ -93,6 +93,13 @@ count_lines() {
   printf '%s\n' "$1" | grep -c .
 }
 
+# apply_keep <ids> <keep>
+apply_keep() {
+  local ids="$1" keep="$2"
+  [ -n "$ids" ] || return 0
+  printf '%s\n' "$ids" | tail -n "+$((keep + 1))"
+}
+
 report_plan() {
   local images="$1" containers="$2"
   printf 'dangling images: %s\n' "$(count_lines "$images")"

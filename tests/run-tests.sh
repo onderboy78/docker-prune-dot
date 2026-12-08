@@ -82,6 +82,17 @@ check_equal "container count" "1" "$(count_lines "$(collect_stopped_containers)"
 check_equal "apply_keep drops kept images" "sha256:bbb" "$(apply_keep "$(collect_dangling_images)" 1)"
 check_equal "apply_keep with zero keeps all" "sha256:aaa" "$(apply_keep "sha256:aaa" 0)"
 
+cat > "$STUB_DIR/zero.toml" <<'TOML'
+[retention]
+keep_images = 0
+keep_containers = 0
+TOML
+
+load_config "$STUB_DIR/zero.toml"
+check_equal "zero keep images loads" "0" "$KEEP_IMAGES"
+check_equal "zero keep containers loads" "0" "$KEEP_CONTAINERS"
+check_equal "zero keep images keeps all ids" "sha256:aaa" "$(apply_keep "sha256:aaa" "$KEEP_IMAGES")"
+
 if [ "$FAILURES" -ne 0 ]; then
   printf '%s checks failed\n' "$FAILURES"
   exit 1

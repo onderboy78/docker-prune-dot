@@ -63,6 +63,12 @@ Remove these resources? [y/N] y
 the TOML reader, the collectors, and the removal helpers. The TOML reader is a
 short `awk` program, so there is no Python or extra package to install.
 
+## Safety notes
+
+Run `--dry-run` first when the host matters. For unattended runs pick one of the
+two paths: keep `require_confirmation = true` and pass `--yes` in the job, or
+set the flag to `false` in the config and drop `--yes` from the command line.
+
 ## Tests
 
 ```sh
